@@ -1,0 +1,188 @@
+{
+  "requirement": "Create an S3 bucket that triggers a Python Lambda function from lambda.zip on object creation, where the Lambda writes results to a DynamoDB table named results. Include all IAM roles and permissions with least privilege.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 302,
+      "output_tokens": 3243,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 6
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_116",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ) (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 172
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_50",
+              "severity": "error",
+              "message": "X-Ray tracing is enabled for Lambda (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 172
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_272",
+              "severity": "error",
+              "message": "Ensure AWS Lambda function is configured to validate code-signing (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 172
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_115",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 172
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_117",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured inside a VPC (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 172
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_173",
+              "severity": "error",
+              "message": "Check encryption settings for Lambda environmental variable (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 172
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "validate",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 3123,
+      "output_tokens": 11345,
+      "issue_counts": {
+        "init": 0,
+        "validate": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "validate",
+              "rule": "Unsupported block type",
+              "severity": "error",
+              "message": "Blocks of type \"policy\" are not expected here.",
+              "file": "main.tf",
+              "line": 308
+            },
+            {
+              "tool": "validate",
+              "rule": "expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs",
+              "severity": "error",
+              "message": "expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs",
+              "file": "main.tf",
+              "line": 186
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 6127,
+      "output_tokens": 6174,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 2,
+  "input_tokens": 9552,
+  "output_tokens": 20762,
+  "seconds": 106.3
+}
