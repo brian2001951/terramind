@@ -15,6 +15,9 @@ LLM이 Terraform 코드를 만들고, **결정적 검증 도구**(terraform vali
                      FAIL → [feedback] → [llm.fix] → main.tf → 다시 검사 (최대 3회)
 ```
 
+## 결과 보고서
+설계 이유, 평가 방법과 분석, 트러블슈팅, 한계와 향후 과제, 개발 과정: [docs/TerraMind_결과보고서.pdf](docs/TerraMind_결과보고서.pdf)
+
 ## 평가 결과
 요구사항 30개(쉬움·보통·어려움 각 10개)를 수정 없이 한 번 생성(single)과 검증 루프(loop)로 각각 3회씩, 총 180회 실행했다. 자세한 표는 [eval/results/summary.md](eval/results/summary.md).
 
