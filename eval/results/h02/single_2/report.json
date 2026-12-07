@@ -1,0 +1,151 @@
+{
+  "requirement": "Create a VPC with public and private subnets, a NAT gateway for the private subnet, an EC2 web server in the private subnet behind an ALB, and an RDS PostgreSQL instance in a separate private subnet that only accepts traffic from the web server security group.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 315,
+      "output_tokens": 6889,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 12
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.alb_http)",
+              "file": "main.tf",
+              "line": 251
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.web_from_alb)",
+              "file": "main.tf",
+              "line": 279
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 398
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 440
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_157",
+              "severity": "error",
+              "message": "Ensure that RDS instances have Multi-AZ enabled (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 464
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_353",
+              "severity": "error",
+              "message": "Ensure that RDS instances have performance insights enabled (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 464
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_30",
+              "severity": "error",
+              "message": "Ensure Postgres RDS as aws_db_instance has Query Logging enabled (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 464
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.main)",
+              "file": "main.tf",
+              "line": 56
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 398
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 398
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.web)",
+              "file": "main.tf",
+              "line": 412
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 440
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 315,
+  "output_tokens": 6889,
+  "seconds": 40.3
+}

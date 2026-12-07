@@ -1,0 +1,127 @@
+{
+  "requirement": "Create a VPC with two public and two private subnets across two AZs, an Application Load Balancer in the public subnets listening on HTTP 80, and an Auto Scaling Group of t3.micro instances (min 2, max 4) in the private subnets behind the ALB.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 317,
+      "output_tokens": 5806,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 9
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.alb_http_in)",
+              "file": "main.tf",
+              "line": 202
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.app_http_from_alb)",
+              "file": "main.tf",
+              "line": 230
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_150",
+              "severity": "error",
+              "message": "Ensure that Load Balancer has deletion protection enabled (resource: aws_lb.app)",
+              "file": "main.tf",
+              "line": 359
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.app)",
+              "file": "main.tf",
+              "line": 359
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 400
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.app)",
+              "file": "main.tf",
+              "line": 359
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.app)",
+              "file": "main.tf",
+              "line": 374
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.app)",
+              "file": "main.tf",
+              "line": 359
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 400
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 317,
+  "output_tokens": 5806,
+  "seconds": 59.3
+}

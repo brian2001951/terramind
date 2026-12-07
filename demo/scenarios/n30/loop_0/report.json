@@ -1,0 +1,154 @@
+{
+  "requirement": "RDS MySQL high availability: an RDS MySQL 8.0 Multi-AZ instance in ap-northeast-2 with storage encryption, automated backups retained 14 days, deletion protection, and a cross-region read replica in ap-northeast-1. Also replicate automated backups to ap-northeast-1.",
+  "model": "claude-opus-5-5 (Claude Code 세션에서 직접 작성)",
+  "max_fix": 2,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_69",
+              "severity": "error",
+              "message": "Ensure AWS RDS database instance configured with encryption in transit (resource: aws_db_instance.primary)",
+              "file": "main.tf",
+              "line": 87
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_69",
+              "severity": "error",
+              "message": "Ensure AWS RDS database instance configured with encryption in transit (resource: aws_db_instance.primary)",
+              "file": "main.tf",
+              "line": 91
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 2,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "seconds": 142.9
+}

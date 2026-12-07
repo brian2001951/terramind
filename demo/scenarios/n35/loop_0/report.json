@@ -1,0 +1,237 @@
+{
+  "requirement": "Online RPG backend: Route 53 latency-based records, an internet-facing Network Load Balancer (TCP 7777) in front of a game-server Auto Scaling group (c6i.large), an RDS MySQL Multi-AZ instance for player data, an ElastiCache Redis cluster for sessions, a CloudFront distribution backed by S3 for patch files, and a Site-to-Site VPN to the studio office (198.51.100.40).",
+  "model": "claude-opus-5-5 (Claude Code 세션에서 직접 작성)",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "terraform_unused_declarations",
+              "severity": "warning",
+              "message": "variable \"acm_certificate_arn\" is declared but not used",
+              "file": "main.tf",
+              "line": 21
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 4
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_259",
+              "severity": "error",
+              "message": "Ensure CloudFront response header policy enforces Strict Transport Security (resource: aws_cloudfront_response_headers_policy.patch)",
+              "file": "main.tf",
+              "line": 451
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_305",
+              "severity": "error",
+              "message": "Ensure CloudFront distribution has a default root object configured (resource: aws_cloudfront_distribution.patch)",
+              "file": "main.tf",
+              "line": 470
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_39",
+              "severity": "error",
+              "message": "Ensure Domain Name System (DNS) query logging is enabled for Amazon Route 53 hosted zones (resource: aws_route53_zone.game)",
+              "file": "main.tf",
+              "line": 394
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_38",
+              "severity": "error",
+              "message": "Ensure Domain Name System Security Extensions (DNSSEC) signing is enabled for Amazon Route 53 public hosted zones (resource: aws_route53_zone.game)",
+              "file": "main.tf",
+              "line": 394
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 3
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_111",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow write access without constraints (resource: aws_iam_policy_document.game_dnssec)",
+              "file": "main.tf",
+              "line": 404
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_356",
+              "severity": "error",
+              "message": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions (resource: aws_iam_policy_document.game_dnssec)",
+              "file": "main.tf",
+              "line": 404
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_109",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow permissions management / resource exposure without constraints (resource: aws_iam_policy_document.game_dnssec)",
+              "file": "main.tf",
+              "line": 404
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 3,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "seconds": 87.3
+}

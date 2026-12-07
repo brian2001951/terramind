@@ -1,0 +1,54 @@
+{
+  "requirement": "Create a CloudWatch log group named /app/web with 30 days of retention.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 255,
+      "output_tokens": 149,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 0,
+  "input_tokens": 255,
+  "output_tokens": 149,
+  "seconds": 38.5
+}

@@ -1,0 +1,54 @@
+{
+  "requirement": "Secure generative-AI access zone: VPC 10.30.0.0/16 with a private workload subnet, a firewall subnet, and a public NAT subnet. Users connect through an AWS Client VPN endpoint (server/client certificate ARNs as variables) into the workload subnet where an AI gateway EC2 instance runs. All outbound traffic from the workload subnet must go through AWS Network Firewall, whose stateful domain allowlist only permits api.anthropic.com and api.openai.com over TLS. Enable VPC flow logs and Amazon GuardDuty.",
+  "model": "claude-opus-5-5 (Claude Code 세션에서 직접 작성)",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "seconds": 73.2
+}

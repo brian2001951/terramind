@@ -1,0 +1,194 @@
+{
+  "requirement": "Create a Lambda function in Python 3.12 from a local zip file lambda.zip, with its own IAM execution role and a CloudWatch log group with 14 days of retention.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 287,
+      "output_tokens": 3105,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 5
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_116",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ) (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 108
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_117",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured inside a VPC (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 108
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_115",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 108
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_272",
+              "severity": "error",
+              "message": "Ensure AWS Lambda function is configured to validate code-signing (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 108
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_50",
+              "severity": "error",
+              "message": "X-Ray tracing is enabled for Lambda (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 108
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 1997,
+      "output_tokens": 8441,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_111",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow write access without constraints (resource: aws_iam_policy_document.lambda_additional)",
+              "file": "main.tf",
+              "line": 262
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_356",
+              "severity": "error",
+              "message": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions (resource: aws_iam_policy_document.lambda_additional)",
+              "file": "main.tf",
+              "line": 262
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 4569,
+      "output_tokens": 7018,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 2,
+  "input_tokens": 6853,
+  "output_tokens": 18564,
+  "seconds": 135.4
+}

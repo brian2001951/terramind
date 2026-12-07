@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# 비밀 정보 (API 키)
+.env
+
+# Terraform 작업 산출물
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+
+# 실행 결과 (eval/results의 시도 기록은 데모 모드가 재생하므로 저장소에 포함하고, 작업 폴더만 제외)
+runs/
+eval/results/*/*/work/

@@ -1,0 +1,210 @@
+{
+  "requirement": "Multi-AZ business continuity: VPC with subnets in ap-northeast-2a and ap-northeast-2c, one t3.micro EC2 web instance in each AZ (IMDSv2 required, encrypted root volume), and an internet-facing Application Load Balancer with cross-zone load balancing and health checks distributing traffic across both instances.",
+  "model": "claude-opus-5-5 (Claude Code 세션에서 직접 작성)",
+  "max_fix": 2,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 8
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_security_group.alb)",
+              "file": "main.tf",
+              "line": 64
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_150",
+              "severity": "error",
+              "message": "Ensure that Load Balancer has deletion protection enabled (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 134
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 134
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 164
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 134
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 134
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.web)",
+              "file": "main.tf",
+              "line": 143
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 164
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_76",
+              "severity": "error",
+              "message": "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 154
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 2,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "seconds": 152.1
+}

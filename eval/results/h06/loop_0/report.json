@@ -1,0 +1,368 @@
+{
+  "requirement": "Create an ECS Fargate cluster running one task of the nginx image behind an Application Load Balancer in a new VPC with two public and two private subnets.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 279,
+      "output_tokens": 8497,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 11
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_111",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow write access without constraints (resource: aws_iam_policy_document.kms_logs)",
+              "file": "main.tf",
+              "line": 40
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_356",
+              "severity": "error",
+              "message": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions (resource: aws_iam_policy_document.kms_logs)",
+              "file": "main.tf",
+              "line": 40
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_109",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow permissions management / resource exposure without constraints (resource: aws_iam_policy_document.kms_logs)",
+              "file": "main.tf",
+              "line": 40
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.alb_http)",
+              "file": "main.tf",
+              "line": 289
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.tasks_from_alb)",
+              "file": "main.tf",
+              "line": 317
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 339
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 376
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 339
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.nginx)",
+              "file": "main.tf",
+              "line": 353
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 339
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 376
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "validate",
+      "suppressions_removed": 0,
+      "stop_reason": "max_tokens",
+      "input_tokens": 6949,
+      "output_tokens": 16000,
+      "issue_counts": {
+        "init": 1,
+        "validate": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "init",
+              "rule": "init_failed",
+              "severity": "error",
+              "message": "Error: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Missing name for resource\n\n  on main.tf line 227:\n 227: resource \"aws_route\"\n\nAll resource blocks must have 2 labels (type, name).\n\nError: Invalid block definition\n\n  on main.tf line 227:\n 227: resource \"aws_route\"\n\nA block definition must have block content delimited by \"{\" and \"}\", starting\non the same line as the block header.",
+              "file": "",
+              "line": null
+            }
+          ],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "validate",
+              "rule": "Invalid block definition",
+              "severity": "error",
+              "message": "A block definition must have block content delimited by \"{\" and \"}\", starting on the same line as the block header.",
+              "file": "main.tf",
+              "line": 227
+            },
+            {
+              "tool": "validate",
+              "rule": "Missing name for resource",
+              "severity": "error",
+              "message": "All resource blocks must have 2 labels (type, name).",
+              "file": "main.tf",
+              "line": 227
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 2717,
+      "output_tokens": 8244,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 8
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.alb_http)",
+              "file": "main.tf",
+              "line": 257
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.ecs_from_alb)",
+              "file": "main.tf",
+              "line": 285
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 325
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 362
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 325
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.nginx)",
+              "file": "main.tf",
+              "line": 339
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 325
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 362
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 6391,
+      "output_tokens": 15808,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 3
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_31",
+              "severity": "error",
+              "message": "Ensure WAF2 has a Logging Configuration (resource: aws_wafv2_web_acl.alb)",
+              "file": "main.tf",
+              "line": 564
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_76",
+              "severity": "error",
+              "message": "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 502
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_57",
+              "severity": "error",
+              "message": "Ensure Secrets Manager secrets should have automatic rotation enabled (resource: aws_secretsmanager_secret.tls)",
+              "file": "main.tf",
+              "line": 399
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 3,
+  "input_tokens": 16336,
+  "output_tokens": 48549,
+  "seconds": 249.4
+}

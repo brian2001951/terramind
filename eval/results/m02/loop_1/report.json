@@ -1,0 +1,120 @@
+{
+  "requirement": "Create a VPC with two private subnets in different availability zones and an RDS MySQL db.t3.micro instance using a DB subnet group. The database must not be publicly accessible.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 287,
+      "output_tokens": 1992,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 3
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_157",
+              "severity": "error",
+              "message": "Ensure that RDS instances have Multi-AZ enabled (resource: aws_db_instance.mysql)",
+              "file": "main.tf",
+              "line": 82
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_161",
+              "severity": "error",
+              "message": "Ensure RDS database has IAM authentication enabled (resource: aws_db_instance.mysql)",
+              "file": "main.tf",
+              "line": 82
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.main)",
+              "file": "main.tf",
+              "line": 20
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 1747,
+      "output_tokens": 1583,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 1,
+  "input_tokens": 2034,
+  "output_tokens": 3575,
+  "seconds": 58.9
+}

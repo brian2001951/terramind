@@ -1,0 +1,103 @@
+{
+  "requirement": "Create an S3 bucket that triggers a Python Lambda function from lambda.zip on object creation, where the Lambda writes results to a DynamoDB table named results. Include all IAM roles and permissions with least privilege.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 302,
+      "output_tokens": 4608,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 6
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_116",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ) (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 231
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_117",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured inside a VPC (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 231
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_115",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 231
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_272",
+              "severity": "error",
+              "message": "Ensure AWS Lambda function is configured to validate code-signing (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 231
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_173",
+              "severity": "error",
+              "message": "Check encryption settings for Lambda environmental variable (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 231
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_50",
+              "severity": "error",
+              "message": "X-Ray tracing is enabled for Lambda (resource: aws_lambda_function.processor)",
+              "file": "main.tf",
+              "line": 231
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 302,
+  "output_tokens": 4608,
+  "seconds": 34.5
+}

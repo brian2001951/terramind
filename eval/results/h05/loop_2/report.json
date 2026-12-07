@@ -1,0 +1,120 @@
+{
+  "requirement": "Create a three-tier network: a VPC with public, application, and database subnets in two AZs, an internet gateway, one NAT gateway, and separate route tables for each tier.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 285,
+      "output_tokens": 5257,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 3
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_111",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow write access without constraints (resource: aws_iam_policy_document.flow_logs_kms)",
+              "file": "main.tf",
+              "line": 211
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_356",
+              "severity": "error",
+              "message": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions (resource: aws_iam_policy_document.flow_logs_kms)",
+              "file": "main.tf",
+              "line": 211
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_109",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow permissions management / resource exposure without constraints (resource: aws_iam_policy_document.flow_logs_kms)",
+              "file": "main.tf",
+              "line": 211
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 4091,
+      "output_tokens": 5221,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 1,
+  "input_tokens": 4376,
+  "output_tokens": 10478,
+  "seconds": 70.3
+}

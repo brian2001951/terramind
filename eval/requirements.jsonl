@@ -1,0 +1,30 @@
+{"id": "e01", "level": "easy", "requirement": "Create an S3 bucket for application logs with versioning enabled and all public access blocked."}
+{"id": "e02", "level": "easy", "requirement": "Create a VPC with CIDR 10.0.0.0/16 and one public subnet in ap-northeast-2a."}
+{"id": "e03", "level": "easy", "requirement": "Create a security group in the default VPC that allows inbound HTTPS (443) from anywhere and no other inbound traffic."}
+{"id": "e04", "level": "easy", "requirement": "Create a KMS key with automatic key rotation enabled and an alias named alias/app-key."}
+{"id": "e05", "level": "easy", "requirement": "Create a DynamoDB table named orders with a string partition key order_id, on-demand billing, and point-in-time recovery enabled."}
+{"id": "e06", "level": "easy", "requirement": "Create an SNS topic named alerts encrypted with the AWS managed KMS key for SNS."}
+{"id": "e07", "level": "easy", "requirement": "Create a CloudWatch log group named /app/web with 30 days of retention."}
+{"id": "e08", "level": "easy", "requirement": "Create an ECR repository named web-app with image scanning on push enabled and immutable image tags."}
+{"id": "e09", "level": "easy", "requirement": "Create an encrypted 20 GiB gp3 EBS volume in ap-northeast-2a."}
+{"id": "e10", "level": "easy", "requirement": "Create an SQS queue named jobs with server-side encryption and a dead-letter queue named jobs-dlq after 5 failed receives."}
+{"id": "m01", "level": "medium", "requirement": "Create a VPC with one public and one private subnet, an internet gateway, and a route table for the public subnet. Launch one t3.micro EC2 instance in the public subnet with a security group allowing SSH only from 203.0.113.0/24."}
+{"id": "m02", "level": "medium", "requirement": "Create a VPC with two private subnets in different availability zones and an RDS MySQL db.t3.micro instance using a DB subnet group. The database must not be publicly accessible."}
+{"id": "m03", "level": "medium", "requirement": "Create an IAM role that EC2 can assume, with a policy allowing read-only access to one S3 bucket named app-config-bucket, and an instance profile for the role."}
+{"id": "m04", "level": "medium", "requirement": "Create a Lambda function in Python 3.12 from a local zip file lambda.zip, with its own IAM execution role and a CloudWatch log group with 14 days of retention."}
+{"id": "m05", "level": "medium", "requirement": "Create a VPC with two public subnets in different AZs and an internet gateway, and a security group for a web tier that allows HTTP and HTTPS from anywhere and all outbound traffic."}
+{"id": "m06", "level": "medium", "requirement": "Create an S3 bucket for static website content and a second S3 bucket that stores access logs for the first bucket. Block all public access on both."}
+{"id": "m07", "level": "medium", "requirement": "Create an EC2 t3.small instance with an encrypted root volume, IMDSv2 required, and an additional encrypted 50 GiB gp3 EBS volume attached as /dev/sdf."}
+{"id": "m08", "level": "medium", "requirement": "Create a VPC with a private subnet and a VPC gateway endpoint for S3 associated with the private subnet's route table."}
+{"id": "m09", "level": "medium", "requirement": "Create an ElastiCache Redis replication group with one replica in two private subnets of a new VPC, with encryption in transit and at rest enabled."}
+{"id": "m10", "level": "medium", "requirement": "Create a CloudWatch alarm that triggers when the average CPU of an EC2 instance named web exceeds 80 percent for 10 minutes and sends a notification to an SNS topic named ops-alerts."}
+{"id": "h01", "level": "hard", "requirement": "Create a VPC with two public and two private subnets across two AZs, an Application Load Balancer in the public subnets listening on HTTP 80, and an Auto Scaling Group of t3.micro instances (min 2, max 4) in the private subnets behind the ALB."}
+{"id": "h02", "level": "hard", "requirement": "Create a VPC with public and private subnets, a NAT gateway for the private subnet, an EC2 web server in the private subnet behind an ALB, and an RDS PostgreSQL instance in a separate private subnet that only accepts traffic from the web server security group."}
+{"id": "h03", "level": "hard", "requirement": "Create a private S3 bucket and a CloudFront distribution that serves it using origin access control, redirecting HTTP to HTTPS."}
+{"id": "h04", "level": "hard", "requirement": "Create an HTTP API in API Gateway that invokes a Python Lambda function from lambda.zip, with the Lambda execution role, the invoke permission, and access logging to a CloudWatch log group."}
+{"id": "h05", "level": "hard", "requirement": "Create a three-tier network: a VPC with public, application, and database subnets in two AZs, an internet gateway, one NAT gateway, and separate route tables for each tier."}
+{"id": "h06", "level": "hard", "requirement": "Create an ECS Fargate cluster running one task of the nginx image behind an Application Load Balancer in a new VPC with two public and two private subnets."}
+{"id": "h07", "level": "hard", "requirement": "Create an RDS MySQL instance with Multi-AZ, encrypted storage using a customer managed KMS key, 7 days of backup retention, deletion protection, and a DB subnet group in a new VPC with two private subnets."}
+{"id": "h08", "level": "hard", "requirement": "Create an S3 bucket that triggers a Python Lambda function from lambda.zip on object creation, where the Lambda writes results to a DynamoDB table named results. Include all IAM roles and permissions with least privilege."}
+{"id": "h09", "level": "hard", "requirement": "Create a bastion host in a public subnet that allows SSH only from 203.0.113.10/32, and an application EC2 instance in a private subnet that only allows SSH from the bastion security group, in a new VPC with a NAT gateway."}
+{"id": "h10", "level": "hard", "requirement": "Create a VPC with flow logs sent to a CloudWatch log group encrypted with a customer managed KMS key, including the IAM role that allows the flow logs service to write to the log group."}

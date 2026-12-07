@@ -1,0 +1,58 @@
+{
+  "requirement": "Create a VPC with one public and one private subnet, an internet gateway, and a route table for the public subnet. Launch one t3.micro EC2 instance in the public subnet with a security group allowing SSH only from 203.0.113.0/24.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "validate",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 308,
+      "output_tokens": 2453,
+      "issue_counts": {
+        "init": 1,
+        "validate": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "init",
+              "rule": "init_failed",
+              "severity": "error",
+              "message": "Error: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Invalid block definition\n\n  on main.tf line 49, in resource \"aws_vpc\" \"main\":\n  49:   enable_dns support   = true\n\nThe equals sign \"=\" indicates an argument definition, and must not be used\nwhen defining a block.",
+              "file": "",
+              "line": null
+            }
+          ],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "validate",
+              "rule": "Invalid block definition",
+              "severity": "error",
+              "message": "The equals sign \"=\" indicates an argument definition, and must not be used when defining a block.",
+              "file": "main.tf",
+              "line": 49
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "validate",
+  "fix_rounds": 0,
+  "input_tokens": 308,
+  "output_tokens": 2453,
+  "seconds": 9.2
+}

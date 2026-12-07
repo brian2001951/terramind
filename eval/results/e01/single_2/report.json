@@ -1,0 +1,56 @@
+{
+  "requirement": "Create an S3 bucket for application logs with versioning enabled and all public access blocked.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 258,
+      "output_tokens": 568,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "terraform_required_providers",
+              "severity": "warning",
+              "message": "Missing version constraint for provider \"random\" in `required_providers`",
+              "file": "main.tf",
+              "line": 25
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "tflint",
+  "fix_rounds": 0,
+  "input_tokens": 258,
+  "output_tokens": 568,
+  "seconds": 48.6
+}

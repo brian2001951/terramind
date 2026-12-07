@@ -1,0 +1,382 @@
+{
+  "requirement": "Create a VPC with public and private subnets, a NAT gateway for the private subnet, an EC2 web server in the private subnet behind an ALB, and an RDS PostgreSQL instance in a separate private subnet that only accepts traffic from the web server security group.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 315,
+      "output_tokens": 6868,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 12
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.alb_http)",
+              "file": "main.tf",
+              "line": 209
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.web_from_alb)",
+              "file": "main.tf",
+              "line": 228
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 343
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 382
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_157",
+              "severity": "error",
+              "message": "Ensure that RDS instances have Multi-AZ enabled (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 397
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_353",
+              "severity": "error",
+              "message": "Ensure that RDS instances have performance insights enabled (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 397
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_30",
+              "severity": "error",
+              "message": "Ensure Postgres RDS as aws_db_instance has Query Logging enabled (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 397
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.main)",
+              "file": "main.tf",
+              "line": 51
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 343
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 343
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.web)",
+              "file": "main.tf",
+              "line": 356
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 382
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 5874,
+      "output_tokens": 12292,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "aws_acm_certificate_lifecycle",
+              "severity": "warning",
+              "message": "resource `aws_acm_certificate` needs to contain `create_before_destroy = true` in `lifecycle` block",
+              "file": "main.tf",
+              "line": 380
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 7817,
+      "output_tokens": 7541,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 5
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.web_from_alb)",
+              "file": "main.tf",
+              "line": 243
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_192",
+              "severity": "error",
+              "message": "Ensure WAF prevents message lookup in Log4j2. See CVE-2021-44228 aka log4jshell (resource: aws_wafv2_web_acl.alb)",
+              "file": "main.tf",
+              "line": 498
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_354",
+              "severity": "error",
+              "message": "Ensure RDS Performance Insights are encrypted using KMS CMKs (resource: aws_db_instance.postgres)",
+              "file": "main.tf",
+              "line": 656
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_31",
+              "severity": "error",
+              "message": "Ensure WAF2 has a Logging Configuration (resource: aws_wafv2_web_acl.alb)",
+              "file": "main.tf",
+              "line": 498
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_76",
+              "severity": "error",
+              "message": "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 541
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 8139,
+      "output_tokens": 11692,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 8
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_111",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow write access without constraints (resource: aws_iam_policy_document.rds_kms)",
+              "file": "main.tf",
+              "line": 63
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_356",
+              "severity": "error",
+              "message": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions (resource: aws_iam_policy_document.rds_kms)",
+              "file": "main.tf",
+              "line": 63
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_109",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow permissions management / resource exposure without constraints (resource: aws_iam_policy_document.rds_kms)",
+              "file": "main.tf",
+              "line": 63
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_111",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow write access without constraints (resource: aws_iam_policy_document.logs_kms)",
+              "file": "main.tf",
+              "line": 91
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_356",
+              "severity": "error",
+              "message": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions (resource: aws_iam_policy_document.logs_kms)",
+              "file": "main.tf",
+              "line": 91
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_109",
+              "severity": "error",
+              "message": "Ensure IAM policies does not allow permissions management / resource exposure without constraints (resource: aws_iam_policy_document.logs_kms)",
+              "file": "main.tf",
+              "line": 91
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.web_from_alb)",
+              "file": "main.tf",
+              "line": 326
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_76",
+              "severity": "error",
+              "message": "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability (resource: aws_lb.web)",
+              "file": "main.tf",
+              "line": 660
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 3,
+  "input_tokens": 22145,
+  "output_tokens": 38393,
+  "seconds": 174.2
+}

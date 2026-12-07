@@ -1,0 +1,209 @@
+{
+  "requirement": "Create an ElastiCache Redis replication group with one replica in two private subnets of a new VPC, with encryption in transit and at rest enabled.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 277,
+      "output_tokens": 4083,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "aws_elasticache_replication_group_default_parameter_group",
+              "severity": "info",
+              "message": "\"default.redis7\" is default parameter group. You cannot edit it.",
+              "file": "main.tf",
+              "line": 216
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 3511,
+      "output_tokens": 3521,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_57",
+              "severity": "error",
+              "message": "Ensure Secrets Manager secrets should have automatic rotation enabled (resource: aws_secretsmanager_secret.auth_token)",
+              "file": "main.tf",
+              "line": 184
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_5",
+              "severity": "error",
+              "message": "Ensure that Security Groups are attached to another resource (resource: aws_security_group.redis_client)",
+              "file": "main.tf",
+              "line": 104
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "fail",
+      "stage": "validate",
+      "suppressions_removed": 0,
+      "stop_reason": "max_tokens",
+      "input_tokens": 3707,
+      "output_tokens": 16000,
+      "issue_counts": {
+        "init": 1,
+        "validate": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "init",
+              "rule": "init_failed",
+              "severity": "error",
+              "message": "Error: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Unclosed configuration block\n\n  on main.tf line 164, in resource \"aws_vpc_security_group_egress_rule\" \"client_to_vpce\":\n 164: resource \"aws_vpc_security_group_egress_rule\" \"client_to_vpce\" {\n\nThere is no closing brace for this block before the end of the file. This may\nbe caused by incorrect brace nesting elsewhere in this file.",
+              "file": "",
+              "line": null
+            }
+          ],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "validate",
+              "rule": "Unclosed configuration block",
+              "severity": "error",
+              "message": "There is no closing brace for this block before the end of the file. This may be caused by incorrect brace nesting elsewhere in this file.",
+              "file": "main.tf",
+              "line": 164
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 2281,
+      "output_tokens": 5770,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_5",
+              "severity": "error",
+              "message": "Ensure that Security Groups are attached to another resource (resource: aws_security_group.redis_client)",
+              "file": "main.tf",
+              "line": 114
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 3,
+  "input_tokens": 9776,
+  "output_tokens": 29374,
+  "seconds": 180.0
+}

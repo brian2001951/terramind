@@ -1,0 +1,63 @@
+{
+  "requirement": "Create a VPC with one public and one private subnet, an internet gateway, and a route table for the public subnet. Launch one t3.micro EC2 instance in the public subnet with a security group allowing SSH only from 203.0.113.0/24.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 308,
+      "output_tokens": 2236,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.main)",
+              "file": "main.tf",
+              "line": 41
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 308,
+  "output_tokens": 2236,
+  "seconds": 42.1
+}

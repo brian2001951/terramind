@@ -1,0 +1,97 @@
+{
+  "requirement": "Create an S3 bucket for application logs with versioning enabled and all public access blocked.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 258,
+      "output_tokens": 568,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "terraform_required_providers",
+              "severity": "warning",
+              "message": "Missing version constraint for provider \"random\" in `required_providers`",
+              "file": "main.tf",
+              "line": 25
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 922,
+      "output_tokens": 692,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 1,
+  "input_tokens": 1180,
+  "output_tokens": 1260,
+  "seconds": 75.2
+}

@@ -1,0 +1,37 @@
+{
+  "check_type": "terraform",
+  "results": {
+    "failed_checks": [
+      {
+        "check_id": "CKV_AWS_79",
+        "check_name": "Ensure Instance Metadata Service Version 1 is not enabled",
+        "resource": "aws_instance.web",
+        "file_path": "/main.tf",
+        "file_line_range": [
+          16,
+          19
+        ],
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/bc-aws-general-31"
+      },
+      {
+        "check_id": "CKV_AWS_135",
+        "check_name": "Ensure that EC2 is EBS optimized",
+        "resource": "aws_instance.web",
+        "file_path": "/main.tf",
+        "file_line_range": [
+          16,
+          19
+        ],
+        "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-ec2-is-ebs-optimized"
+      }
+    ]
+  },
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 2,
+    "checkov_version": "3.4.5"
+  }
+}

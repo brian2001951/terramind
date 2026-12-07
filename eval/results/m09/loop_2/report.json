@@ -1,0 +1,155 @@
+{
+  "requirement": "Create an ElastiCache Redis replication group with one replica in two private subnets of a new VPC, with encryption in transit and at rest enabled.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 277,
+      "output_tokens": 2285,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "aws_elasticache_replication_group_default_parameter_group",
+              "severity": "info",
+              "message": "\"default.redis7\" is default parameter group. You cannot edit it.",
+              "file": "main.tf",
+              "line": 112
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 1940,
+      "output_tokens": 2148,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_191",
+              "severity": "error",
+              "message": "Ensure ElastiCache replication group is encrypted by KMS using a customer managed Key (CMK) (resource: aws_elasticache_replication_group.redis)",
+              "file": "main.tf",
+              "line": 115
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.redis)",
+              "file": "main.tf",
+              "line": 31
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 2124,
+      "output_tokens": 2265,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 2,
+  "input_tokens": 4341,
+  "output_tokens": 6698,
+  "seconds": 74.5
+}

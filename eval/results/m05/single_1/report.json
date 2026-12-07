@@ -1,0 +1,79 @@
+{
+  "requirement": "Create a VPC with two public subnets in different AZs and an internet gateway, and a security group for a web tier that allows HTTP and HTTPS from anywhere and all outbound traffic.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 291,
+      "output_tokens": 1409,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 3
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.http)",
+              "file": "main.tf",
+              "line": 95
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_5",
+              "severity": "error",
+              "message": "Ensure that Security Groups are attached to another resource (resource: aws_security_group.web)",
+              "file": "main.tf",
+              "line": 85
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.main)",
+              "file": "main.tf",
+              "line": 20
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 291,
+  "output_tokens": 1409,
+  "seconds": 23.6
+}

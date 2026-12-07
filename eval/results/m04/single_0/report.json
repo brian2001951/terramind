@@ -1,0 +1,95 @@
+{
+  "requirement": "Create a Lambda function in Python 3.12 from a local zip file lambda.zip, with its own IAM execution role and a CloudWatch log group with 14 days of retention.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 287,
+      "output_tokens": 1289,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 5
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_116",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ) (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 64
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_117",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured inside a VPC (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 64
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_115",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 64
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_272",
+              "severity": "error",
+              "message": "Ensure AWS Lambda function is configured to validate code-signing (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 64
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_50",
+              "severity": "error",
+              "message": "X-Ray tracing is enabled for Lambda (resource: aws_lambda_function.this)",
+              "file": "main.tf",
+              "line": 64
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 287,
+  "output_tokens": 1289,
+  "seconds": 44.3
+}

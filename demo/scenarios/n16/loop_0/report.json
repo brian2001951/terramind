@@ -1,0 +1,54 @@
+{
+  "requirement": "High-availability service: a security VPC (10.160.0.0/16) and a service VPC (10.161.0.0/16) connected by VPC peering. On-premises connects to the security VPC through a Site-to-Site VPN. The service VPC runs an internet-facing ALB protected by an AWS WAF web ACL (managed common rule set) in front of an Auto Scaling group across two AZs, and an RDS MySQL Multi-AZ database with automated backups.",
+  "model": "claude-opus-5-5 (Claude Code 세션에서 직접 작성)",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "authored",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "seconds": 87.7
+}

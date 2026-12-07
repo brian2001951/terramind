@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraMind</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #fff; --line: #e3e6ea; --text: #1d2330; --muted: #6b7280;
+    --pass: #1a7f4b; --pass-bg: #e7f5ee; --fail: #b42318; --fail-bg: #fdecea;
+    --warn: #a15c07; --warn-bg: #fef4e6; --idle: #9aa1ab; --idle-bg: #f0f1f3; --accent: #5b3fd6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { padding: 18px 28px; border-bottom: 1px solid var(--line); background: var(--panel);
+           display: flex; align-items: baseline; gap: 14px; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: -0.2px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  header .model { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 20px; padding: 20px 28px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; padding: 10px 12px; font: inherit;
+             font-size: 14px; line-height: 1.5; border: 1px solid var(--line); border-radius: 8px; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .examples button { border: 1px solid var(--line); background: var(--idle-bg); border-radius: 999px;
+                     padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--text); }
+  .mode label { display: block; font-size: 14px; margin: 6px 0; cursor: pointer; }
+  .run { margin-top: 14px; width: 100%; padding: 11px; border: 0; border-radius: 8px; background: var(--accent);
+         color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .run:disabled { opacity: .5; cursor: default; }
+  .notice { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px;
+            background: var(--warn-bg); color: var(--warn); }
+  .status { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); min-height: 22px; }
+  .spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent);
+             border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .attempt { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+  .attempt-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .attempt-head strong { font-size: 14px; }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+  .chip { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+  .pass { background: var(--pass-bg); color: var(--pass); }
+  .fail { background: var(--fail-bg); color: var(--fail); }
+  .tool_error { background: var(--warn-bg); color: var(--warn); }
+  .idle { background: var(--idle-bg); color: var(--idle); }
+  .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  ul.issues { margin: 10px 0 0; padding-left: 18px; font-size: 13px; }
+  ul.issues li { margin: 3px 0; }
+  ul.issues code { font-family: var(--mono); font-size: 12px; }
+  details { margin-top: 8px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--muted); }
+  pre { margin: 8px 0 0; padding: 12px 14px; background: #0f1420; color: #e6e9ef; border-radius: 8px;
+        overflow: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; max-height: 420px; }
+  .result-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .result-head .big { font-size: 16px; font-weight: 700; padding: 4px 12px; border-radius: 6px; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .actions { margin-left: auto; display: flex; gap: 8px; }
+  .actions button, .actions a { border: 1px solid var(--line); background: var(--panel); border-radius: 6px;
+                                padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--text);
+                                text-decoration: none; }
+  .empty { color: var(--muted); font-size: 14px; padding: 24px 0; text-align: center; }
+  .error { background: var(--fail-bg); color: var(--fail); padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .demo-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 12px;
+                 padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .demo-toggle small { color: var(--muted); }
+  select { width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; border: 1px solid var(--line);
+           border-radius: 8px; margin-bottom: 10px; background: var(--panel); }
+  .demo-banner { background: var(--warn-bg); color: var(--warn); padding: 8px 12px; border-radius: 8px;
+                 font-size: 13px; margin-bottom: 10px; }
+  textarea[readonly] { background: var(--idle-bg); }
+  .deploy { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .deploy h3 { margin: 0 0 6px; font-size: 15px; }
+  .deploy .warn { background: var(--warn-bg); color: var(--warn); padding: 8px 10px; border-radius: 6px; font-size: 12.5px; line-height: 1.5; }
+  .deploy label.var { display: block; font-size: 12.5px; margin-top: 10px; }
+  .deploy label.var small { color: var(--muted); }
+  .deploy input[type=text] { width: 100%; padding: 7px 9px; font-family: var(--mono); font-size: 12.5px;
+                             border: 1px solid var(--line); border-radius: 6px; margin-top: 3px; }
+  .deploy .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .deploy .row input { flex: 0 0 140px; margin: 0; }
+  .deploy button { border: 0; border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+                   color: #fff; background: var(--accent); }
+  .deploy button.danger { background: var(--fail); }
+  .deploy button:disabled { background: var(--idle); cursor: not-allowed; }
+  .deploy table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  .deploy td { padding: 3px 4px; border-bottom: 1px solid var(--line); }
+  .deploy td.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .deploy .cost { font-size: 18px; font-weight: 700; margin-top: 12px; }
+  .deploy .cost small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>TerraMind</h1>
+  <p>LLM이 Terraform을 쓰고, 검증 도구가 판정하고, 실패하면 LLM이 고친다</p>
+  <span class="model">{{ model }}</span>
+</header>
+
+<main>
+  <section class="panel">
+    <label class="demo-toggle">
+      <input type="checkbox" id="demo" {% if not has_key %}checked{% endif %}>
+      <span>데모 모드 <small>API 없이 실행. LLM 응답은 평가 때 기록을 재생하고, 검증은 지금 실제로 돌립니다</small></span>
+    </label>
+    <select id="demo-select">
+      <option value="">기록된 요구사항 고르기 ({{ demo_items|length }}개)</option>
+      <optgroup label="평가셋 (Haiku 5.5 응답 기록)">
+      {% for it in demo_items if not it.title %}
+      <option value="{{ it.requirement }}">[{{ it.id }} · {{ it.level }}] {{ it.requirement[:70] }}{% if it.requirement|length > 70 %}…{% endif %}</option>
+      {% endfor %}
+      </optgroup>
+      <optgroup label="NHN Cloud 참고 아키텍처 → AWS">
+      {% for it in demo_items if it.title %}
+      <option value="{{ it.requirement }}">[{{ it.id }}] {{ it.title }}</option>
+      {% endfor %}
+      </optgroup>
+    </select>
+    <h2>요구사항</h2>
+    <textarea id="req" placeholder="예: Create a VPC with CIDR 10.0.0.0/16 and one public subnet in ap-northeast-2a"></textarea>
+    <div class="examples" id="examples">
+      <button data-ex="Create a VPC with CIDR 10.0.0.0/16 and one public subnet in ap-northeast-2a.">VPC + 서브넷</button>
+      <button data-ex="Create a VPC with one public and one private subnet, an internet gateway, and a route table for the public subnet. Launch one t3.micro EC2 instance in the public subnet with a security group allowing SSH only from 203.0.113.0/24.">VPC + EC2</button>
+      <button data-ex="Create a VPC with two private subnets in different availability zones and an RDS MySQL db.t3.micro instance using a DB subnet group. The database must not be publicly accessible.">RDS</button>
+      <button data-ex="Create a DynamoDB table named orders with a string partition key order_id, on-demand billing, and point-in-time recovery enabled.">DynamoDB</button>
+    </div>
+    <h2>모드</h2>
+    <div class="mode">
+      <label><input type="radio" name="mode" value="{{ max_fix }}" checked> 검증 루프 (실패하면 최대 {{ max_fix }}회 수정)</label>
+      <label><input type="radio" name="mode" value="0"> 한 번만 생성 (비교용 베이스라인)</label>
+    </div>
+    <button class="run" id="run">생성하고 검증하기</button>
+    {% if not has_key %}
+    <div class="notice">ANTHROPIC_API_KEY가 없어서 데모 모드로 시작합니다. 직접 생성하려면 <code>.env</code>에 키를 넣고 다시 시작하세요.</div>
+    {% endif %}
+    <p class="hint">검사 순서: terraform init → validate → tflint → checkov.<br>
+      검증을 통과하면 오른쪽 아래 "AWS 배포"에서 비용을 확인하고, 버튼을 눌렀을 때만 실제로 배포합니다.</p>
+  </section>
+
+  <section class="panel">
+    <div class="status" id="status"></div>
+    <div id="result"></div>
+    <div id="deploy"></div>
+    <div id="attempts"><div class="empty">요구사항을 입력하고 실행하면 시도별 검사 결과와 최종 코드가 여기에 나옵니다.</div></div>
+  </section>
+</main>
+
+<script>
+const STAGES = ["init", "validate", "tflint", "checkov"];
+const STATUS_KO = { pass: "통과", fail: "실패", tool_error: "도구 오류" };
+const PHASE_KO = { generate: "LLM이 코드를 생성하는 중", check: "검증 도구로 검사하는 중", fix: "검사 결과를 반영해 LLM이 수정하는 중" };
+const $ = (id) => document.getElementById(id);
+let timer = null;
+let lastDeploy = "";
+const varValues = {};
+const confirmText = { apply: "", destroy: "" };
+const BUSY = ["planning", "applying", "destroying"];
+const DEPLOY_KO = { planning: "비용 계산과 terraform plan을 실행하는 중", applying: "AWS에 적용하는 중 (RDS·EKS·방화벽은 10~20분 걸릴 수 있음)",
+                    destroying: "AWS 리소스를 삭제하는 중" };
+
+document.querySelectorAll("[data-ex]").forEach(b => b.onclick = () => { $("req").value = b.dataset.ex; });
+
+function syncDemo() {
+  const on = $("demo").checked;
+  $("demo-select").style.display = on ? "block" : "none";
+  $("examples").style.display = on ? "none" : "flex";
+  $("req").readOnly = on;
+  if (on) $("req").value = $("demo-select").value;
+}
+$("demo").onchange = syncDemo;
+$("demo-select").onchange = () => { $("req").value = $("demo-select").value; };
+syncDemo();
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderAttempt(a) {
+  const box = el("div", "attempt");
+  const head = el("div", "attempt-head");
+  head.append(el("strong", "", `시도 ${a.attempt}`), el("span", `badge ${a.status}`, STATUS_KO[a.status] || a.status));
+  const chips = el("div", "chips");
+  for (const s of STAGES) {
+    const r = a.tools.find(t => t.tool === s);
+    chips.append(el("span", `chip ${r ? r.status : "idle"}`, s));
+  }
+  head.append(chips, el("span", "meta", a.tokens ? `${a.tokens} tokens` : ""));
+  box.append(head);
+
+  const failed = a.tools.find(t => t.status !== "pass");
+  if (failed) {
+    const ul = el("ul", "issues");
+    if (failed.detail) ul.append(el("li", "", `${failed.tool}: ${failed.detail}`));
+    for (const i of failed.issues.slice(0, 8)) {
+      const li = el("li");
+      li.append(el("code", "", i.rule), document.createTextNode(` ${i.line ? "(줄 " + i.line + ") " : ""}${i.message}`));
+      ul.append(li);
+    }
+    if (failed.issues.length > 8) ul.append(el("li", "", `외 ${failed.issues.length - 8}건`));
+    box.append(ul);
+  }
+  if (a.suppressions_removed) {
+    box.append(el("div", "meta", `LLM이 넣은 검사 무력화 주석 ${a.suppressions_removed}줄을 제거했습니다.`));
+  }
+  const det = el("details");
+  det.append(el("summary", "", "이 시도의 코드 보기"), el("pre", "", a.code));
+  box.append(det);
+  return box;
+}
+
+function renderResult(job) {
+  const r = $("result");
+  r.innerHTML = "";
+  if (job.status === "error") {
+    r.append(el("div", "error", `실행 중 오류: ${job.error}`));
+    return;
+  }
+  if (job.demo) {
+    r.append(el("div", "demo-banner", "데모 모드: LLM 응답은 기록(" + (job.replay_from || "") + ", 작성 모델: " + (job.replay_model || "?") + ")을 재생했고, 검사는 지금 이 PC에서 실제로 실행했습니다."));
+  }
+  if (!job.final) return;
+  const f = job.final;
+  const head = el("div", "result-head");
+  head.append(el("span", `big ${f.status}`, `최종: ${STATUS_KO[f.status] || f.status}`));
+  head.append(el("span", "meta", `수정 ${f.fix_rounds}회 · ` + (f.tokens ? `${f.tokens} tokens · ` : "") + `${f.seconds}s` +
+    (f.stage ? ` · 멈춘 단계: ${f.stage}` : "")));
+  const actions = el("div", "actions");
+  const copy = el("button", "", "코드 복사");
+  copy.onclick = () => navigator.clipboard.writeText(f.code).then(() => { copy.textContent = "복사됨"; });
+  const dl = el("a", "", "main.tf 다운로드");
+  dl.href = `/api/jobs/${job.id}/main.tf`;
+  actions.append(copy, dl);
+  head.append(actions);
+  r.append(head, el("pre", "", f.code), el("div", "hint", `리포트: ${f.report_path}`));
+}
+
+const money = (v) => "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+async function deployAction(jobId, action) {
+  const body = action === "plan" ? { vars: varValues } : { confirm: confirmText[action] };
+  const res = await fetch(`/api/jobs/${jobId}/deploy/${action}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  if (!res.ok) { const b = await res.json(); alertBox(b.error); return; }
+  confirmText.apply = confirmText.destroy = "";
+  lastDeploy = "";
+  clearInterval(timer);
+  timer = setInterval(() => poll(jobId), 1500);
+  poll(jobId);
+}
+
+function alertBox(msg) {
+  const box = $("deploy").querySelector(".deploy");
+  if (box) box.append(el("div", "error", msg));
+}
+
+function renderDeploy(job) {
+  const d = job.deploy;
+  const key = JSON.stringify(d);
+  if (key === lastDeploy) return;  // 입력 중인 값이 지워지지 않도록 바뀌었을 때만 다시 그린다
+  lastDeploy = key;
+  const root = $("deploy");
+  root.innerHTML = "";
+  if (!d) return;
+  const box = el("div", "deploy");
+  box.append(el("h3", "", "AWS 배포 (선택)"));
+  box.append(el("div", "warn", "여기부터는 실제 AWS 계정에 리소스를 만들고 요금이 발생합니다. 이 PC에 aws configure로 자격증명이 설정돼 있어야 합니다. " +
+    "① plan은 아무것도 만들지 않고, ② apply를 눌러야만 생성됩니다. 다 보면 ③ destroy로 지우세요."));
+
+  const busy = BUSY.includes(d.status);
+  for (const v of d.vars) {
+    const lab = el("label", "var");
+    lab.append(el("strong", "", v.name), document.createTextNode(" "), el("small", "", `${v.type} · ${v.description}`));
+    const inp = el("input"); inp.type = "text"; inp.value = varValues[v.name] || "";
+    inp.placeholder = v.type.startsWith("list") ? '["a", "b"]' : "값 입력";
+    inp.oninput = () => { varValues[v.name] = inp.value; };
+    inp.disabled = busy || d.status === "applied";
+    lab.append(inp);
+    box.append(lab);
+  }
+  const planRow = el("div", "row");
+  const planBtn = el("button", "", "① 비용 계산 + plan");
+  planBtn.disabled = busy || d.status === "applied";
+  planBtn.onclick = () => deployAction(job.id, "plan");
+  planRow.append(planBtn);
+  box.append(planRow);
+
+  if (busy) {
+    const st = el("div", "status"); st.style.marginTop = "10px";
+    st.append(el("div", "spinner"), el("span", "", DEPLOY_KO[d.status]));
+    box.append(st);
+  }
+  if (d.cost) {
+    if (d.cost.available) {
+      const c = el("div", "cost", `월 예상 ${money(d.cost.monthly)} `);
+      c.append(el("small", "", `(시간당 약 ${money(d.cost.hourly)} · Infracost, 고정 요금 기준)`));
+      box.append(c);
+      if (d.cost.usage_based) box.append(el("div", "hint", `데이터 처리량·요청 수처럼 사용량에 따라 붙는 요금 ${d.cost.usage_based}개 항목은 0으로 계산됐습니다.`));
+      const t = el("table");
+      for (const r of d.cost.resources.filter(r => r.monthly > 0)) {
+        const tr = el("tr"); tr.append(el("td", "", r.name), el("td", "num", money(r.monthly) + "/월")); t.append(tr);
+      }
+      box.append(t);
+    } else {
+      box.append(el("div", "hint", "비용 계산 불가: " + d.cost.reason));
+    }
+  }
+  if (d.plan) {
+    const n = d.plan.counts;
+    box.append(el("div", "meta", `plan 결과: 생성 ${n.create} · 변경 ${n.update} · 교체 ${n.replace} · 삭제 ${n.delete}`));
+    const det = el("details");
+    det.append(el("summary", "", `생성될 리소스 ${d.plan.creates.length}개 보기`), el("pre", "", d.plan.creates.join("\n")));
+    box.append(det);
+  }
+  if (d.status === "planned") {
+    const row = el("div", "row");
+    const inp = el("input"); inp.type = "text"; inp.placeholder = "apply 입력";
+    const btn = el("button", "danger", "② AWS에 적용 (apply)");
+    btn.disabled = true;
+    inp.oninput = () => { confirmText.apply = inp.value; btn.disabled = inp.value !== "apply"; };
+    btn.onclick = () => deployAction(job.id, "apply");
+    row.append(inp, btn);
+    box.append(row);
+  }
+  if (d.status === "applied") {
+    box.append(el("div", "big pass", "AWS에 생성 완료 — 콘솔(서울 리전)에서 확인하세요"));
+    if (d.outputs && Object.keys(d.outputs).length) box.append(el("pre", "", JSON.stringify(d.outputs, null, 2)));
+  }
+  if (d.touched_aws && !busy) {
+    const row = el("div", "row");
+    const inp = el("input"); inp.type = "text"; inp.placeholder = "destroy 입력";
+    const btn = el("button", "danger", "③ 전부 삭제 (destroy)");
+    btn.disabled = true;
+    inp.oninput = () => { confirmText.destroy = inp.value; btn.disabled = inp.value !== "destroy"; };
+    btn.onclick = () => deployAction(job.id, "destroy");
+    row.append(inp, btn);
+    box.append(row);
+  }
+  if (d.status === "destroyed") box.append(el("div", "meta", "삭제 완료. 생성했던 리소스가 모두 지워졌습니다."));
+  if (d.error) box.append(el("pre", "error", d.error));
+  root.append(box);
+}
+
+function render(job) {
+  const st = $("status");
+  st.innerHTML = "";
+  if (job.status === "running") {
+    st.append(el("div", "spinner"), el("span", "", `${PHASE_KO[job.phase] || job.phase} (시도 ${job.phase_attempt})`));
+  }
+  renderResult(job);
+  renderDeploy(job);
+  const list = $("attempts");
+  list.innerHTML = "";
+  if (job.attempts.length) {
+    list.append(el("h2", "", "시도별 검사 결과"));
+    job.attempts.forEach(a => list.append(renderAttempt(a)));
+  }
+}
+
+async function poll(id) {
+  const res = await fetch(`/api/jobs/${id}`);
+  const job = await res.json();
+  render(job);
+  const deployBusy = job.deploy && BUSY.includes(job.deploy.status);
+  if (job.status !== "running" && !deployBusy) { clearInterval(timer); $("run").disabled = false; }
+}
+
+$("run").onclick = async () => {
+  const requirement = $("req").value.trim();
+  const max_fix = document.querySelector("input[name=mode]:checked").value;
+  $("run").disabled = true;
+  $("result").innerHTML = "";
+  $("attempts").innerHTML = "";
+  $("deploy").innerHTML = ""; lastDeploy = "";
+  const res = await fetch("/api/run", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ requirement, max_fix: Number(max_fix), demo: $("demo").checked }),
+  });
+  const body = await res.json();
+  if (!res.ok) { $("result").append(el("div", "error", body.error)); $("run").disabled = false; return; }
+  clearInterval(timer);
+  timer = setInterval(() => poll(body.job_id), 1000);
+  poll(body.job_id);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+{
+  "requirement": "Create an ECS Fargate cluster running one task of the nginx image behind an Application Load Balancer in a new VPC with two public and two private subnets.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 279,
+      "output_tokens": 6586,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 10
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.alb_http)",
+              "file": "main.tf",
+              "line": 261
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_260",
+              "severity": "error",
+              "message": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80 (resource: aws_vpc_security_group_ingress_rule.tasks_from_alb)",
+              "file": "main.tf",
+              "line": 289
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_150",
+              "severity": "error",
+              "message": "Ensure that Load Balancer has deletion protection enabled (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 311
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 311
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_2",
+              "severity": "error",
+              "message": "Ensure ALB protocol is HTTPS (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 348
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_12",
+              "severity": "error",
+              "message": "Ensure the default security group of every VPC restricts all traffic (resource: aws_vpc.main)",
+              "file": "main.tf",
+              "line": 81
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 311
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_20",
+              "severity": "error",
+              "message": "Ensure that ALB redirects HTTP requests into HTTPS ones (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 311
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_378",
+              "severity": "error",
+              "message": "Ensure AWS Load Balancer doesn't use HTTP protocol (resource: aws_lb_target_group.nginx)",
+              "file": "main.tf",
+              "line": 325
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_103",
+              "severity": "error",
+              "message": "Ensure that load balancer is using at least TLS 1.2 (resource: aws_lb_listener.http)",
+              "file": "main.tf",
+              "line": 348
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "validate",
+      "suppressions_removed": 0,
+      "stop_reason": "max_tokens",
+      "input_tokens": 6518,
+      "output_tokens": 16000,
+      "issue_counts": {
+        "init": 1,
+        "validate": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "init",
+              "rule": "init_failed",
+              "severity": "error",
+              "message": "Error: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Unclosed template interpolation sequence\n\n  on main.tf line 273, in resource \"aws_iam_role_policy\" \"flow_logs\":\n 273:       Resource = \"${aws_cloudwatch_log_group.flow_logs.ar\n\nThere is no closing brace for this interpolation sequence before the end of\nthe file. This might be caused by incorrect nesting inside the given\nexpression.",
+              "file": "",
+              "line": null
+            }
+          ],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "validate",
+              "rule": "Unclosed template interpolation sequence",
+              "severity": "error",
+              "message": "There is no closing brace for this interpolation sequence before the end of the file. This might be caused by incorrect nesting inside the given expression.",
+              "file": "main.tf",
+              "line": 273
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "fail",
+      "stage": "validate",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 3551,
+      "output_tokens": 11806,
+      "issue_counts": {
+        "init": 0,
+        "validate": 1
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "validate",
+              "rule": "expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs",
+              "severity": "error",
+              "message": "expected log_destination_type to be one of [\"cloud-watch-logs\" \"s3\" \"kinesis-data-firehose\"], got cloudwatch-logs",
+              "file": "main.tf",
+              "line": 281
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 7479,
+      "output_tokens": 7200,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 3
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_150",
+              "severity": "error",
+              "message": "Ensure that Load Balancer has deletion protection enabled (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 411
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_91",
+              "severity": "error",
+              "message": "Ensure the ELBv2 (Application/Network) has access logging enabled (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 411
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_28",
+              "severity": "error",
+              "message": "Ensure public facing ALB are protected by WAF (resource: aws_lb.main)",
+              "file": "main.tf",
+              "line": 411
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 3,
+  "input_tokens": 17827,
+  "output_tokens": 41592,
+  "seconds": 181.2
+}

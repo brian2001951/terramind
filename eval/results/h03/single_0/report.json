@@ -1,0 +1,71 @@
+{
+  "requirement": "Create a private S3 bucket and a CloudFront distribution that serves it using origin access control, redirecting HTTP to HTTPS.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 0,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 275,
+      "output_tokens": 2615,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_174",
+              "severity": "error",
+              "message": "Verify CloudFront Distribution Viewer Certificate is using TLS v1.2 or higher (resource: aws_cloudfront_distribution.content)",
+              "file": "main.tf",
+              "line": 71
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV2_AWS_32",
+              "severity": "error",
+              "message": "Ensure CloudFront distribution has a response headers policy attached (resource: aws_cloudfront_distribution.content)",
+              "file": "main.tf",
+              "line": 71
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "fail",
+  "final_stage": "checkov",
+  "fix_rounds": 0,
+  "input_tokens": 275,
+  "output_tokens": 2615,
+  "seconds": 38.6
+}

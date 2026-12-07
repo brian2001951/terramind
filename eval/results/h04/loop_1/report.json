@@ -1,0 +1,195 @@
+{
+  "requirement": "Create an HTTP API in API Gateway that invokes a Python Lambda function from lambda.zip, with the Lambda execution role, the invoke permission, and access logging to a CloudWatch log group.",
+  "model": "claude-haiku-5-5",
+  "max_fix": 3,
+  "attempts": [
+    {
+      "attempt": 0,
+      "status": "fail",
+      "stage": "tflint",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 296,
+      "output_tokens": 3266,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 2
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "tflint",
+              "rule": "terraform_unused_declarations",
+              "severity": "warning",
+              "message": "data \"aws_caller_identity\" \"current\" is declared but not used",
+              "file": "main.tf",
+              "line": 16
+            },
+            {
+              "tool": "tflint",
+              "rule": "terraform_unused_declarations",
+              "severity": "warning",
+              "message": "data \"aws_region\" \"current\" is declared but not used",
+              "file": "main.tf",
+              "line": 18
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "status": "fail",
+      "stage": "checkov",
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 2457,
+      "output_tokens": 2084,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 6
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "fail",
+          "issues": [
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_116",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ) (resource: aws_lambda_function.handler)",
+              "file": "main.tf",
+              "line": 83
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_117",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured inside a VPC (resource: aws_lambda_function.handler)",
+              "file": "main.tf",
+              "line": 83
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_115",
+              "severity": "error",
+              "message": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit (resource: aws_lambda_function.handler)",
+              "file": "main.tf",
+              "line": 83
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_272",
+              "severity": "error",
+              "message": "Ensure AWS Lambda function is configured to validate code-signing (resource: aws_lambda_function.handler)",
+              "file": "main.tf",
+              "line": 83
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_50",
+              "severity": "error",
+              "message": "X-Ray tracing is enabled for Lambda (resource: aws_lambda_function.handler)",
+              "file": "main.tf",
+              "line": 83
+            },
+            {
+              "tool": "checkov",
+              "rule": "CKV_AWS_309",
+              "severity": "error",
+              "message": "Ensure API GatewayV2 routes specify an authorization type (resource: aws_apigatewayv2_route.default)",
+              "file": "main.tf",
+              "line": 121
+            }
+          ],
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "status": "pass",
+      "stage": null,
+      "suppressions_removed": 0,
+      "stop_reason": "end_turn",
+      "input_tokens": 2723,
+      "output_tokens": 8730,
+      "issue_counts": {
+        "init": 0,
+        "validate": 0,
+        "tflint": 0,
+        "checkov": 0
+      },
+      "results": [
+        {
+          "tool": "init",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "validate",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "tflint",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        },
+        {
+          "tool": "checkov",
+          "status": "pass",
+          "issues": [],
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "final_status": "pass",
+  "final_stage": null,
+  "fix_rounds": 2,
+  "input_tokens": 5476,
+  "output_tokens": 14080,
+  "seconds": 121.0
+}
